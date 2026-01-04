@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Water Problem AI Assistant</title>
+  <meta name="description" content="AI-based water problem assistant for Pune citizens.">
+
+  <!-- External CSS -->
+  <link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+
+<nav>
+  <h2>WaterWatch</h2>
+  <div>
+    <a href="index.html">Home</a>
+    <a href="report.html">Report</a>
+    <a href="analysis.html">AI Assistant</a>
+    <a href="contact.html">Contact</a>
+  </div>
+</nav>
+
+<section class="section">
+  <h2>🤖 Water Problem AI Assistant</h2>
+  <p>Ask a question related to water issues in Pune</p>
+
+  <div class="chart-box">
+    <input 
+      type="text" 
+      id="userQuestion" 
+      placeholder="e.g. Why is there no water supply in my area?"
+      style="width: 90%; padding: 10px; font-size: 14px;"
+    >
+    <br><br>
+    <button onclick="getAISolution()" style="padding: 8px 20px;">
+      Get AI Solution
+    </button>
+
+    <div id="aiAnswer" style="margin-top: 20px; text-align: left;"></div>
+  </div>
+</section>
+
+<p class="quote">“Every drop counts — smart solutions save water.”</p>
+
+<script type="module">
+  // Import the functions you need from the SDKs you need
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/12.7.0/firebase-app.js";
+  import { getAnalytics } from "https://www.gstatic.com/firebasejs/12.7.0/firebase-analytics.js";
+  // TODO: Add SDKs for Firebase products that you want to use
+  // https://firebase.google.com/docs/web/setup#available-libraries
+
+  // Your web app's Firebase configuration
+  // For Firebase JS SDK v7.20.0 and later, measurementId is optional
+  const firebaseConfig = {
+    apiKey: "AIzaSyCtvIW08Ua6Eq54rUEGivd0MZwDBBUNV84",
+    authDomain: "waterwatch-1e3fe.firebaseapp.com",
+    projectId: "waterwatch-1e3fe",
+    storageBucket: "waterwatch-1e3fe.firebasestorage.app",
+    messagingSenderId: "312750742066",
+    appId: "1:312750742066:web:276db9e0f0187d04e93a2b",
+    measurementId: "G-2KG51B5HDG"
+  };
+
+  // Initialize Firebase
+  const app = initializeApp(firebaseConfig);
+  const analytics = getAnalytics(app);
+</script>
+
+<!-- SIMPLE AI LOGIC -->
+<script>
+  function getAISolution() {
+    const question = document.getElementById("userQuestion").value.toLowerCase();
+    let response = "";
+
+    if (question.includes("no water")) {
+      response = `
+        <strong>Possible Cause:</strong> Pipeline shutdown or low reservoir levels.<br>
+        <strong>Suggested Solution:</strong> Check PMC water schedule, report issue to authorities, and store water in advance.
+      `;
+    } 
+    else if (question.includes("low pressure")) {
+      response = `
+        <strong>Possible Cause:</strong> High demand or leakage in pipelines.<br>
+        <strong>Suggested Solution:</strong> Use water during off-peak hours and report pressure issues.
+      `;
+    } 
+    else if (question.includes("irregular")) {
+      response = `
+        <strong>Possible Cause:</strong> Uneven water distribution or maintenance work.<br>
+        <strong>Suggested Solution:</strong> Follow supply timings and register complaints for consistent supply.
+      `;
+    } 
+    else {
+      response = `
+        <strong>AI Suggestion:</strong> Please provide more details related to water supply, pressure, or timing.
+      `;
+    }
+
+    document.getElementById("aiAnswer").innerHTML = response;
+  }
+</script>
+
+</body>
+</html>

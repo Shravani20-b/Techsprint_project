@@ -1,0 +1,95 @@
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f1f5f9;
+}
+
+nav {
+  background: #1e3a8a;
+  color: white;
+  padding: 15px 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+nav a {
+  color: white;
+  margin-left: 20px;
+  text-decoration: none;
+}
+
+.hero {
+  background: #2563eb;
+  color: white;
+  padding: 60px;
+  text-align: center;
+}
+
+.section {
+  padding: 40px;
+  text-align: center;
+}
+
+.chart-box {
+  width: 650px;
+  margin: 30px auto;
+}
+
+form {
+  max-width: 320px;
+  margin: auto;
+}
+
+input, select, button {
+  width: 100%;
+  padding: 10px;
+  margin-top: 15px;
+}
+
+button {
+  background: #1e3a8a;
+  color: white;
+  border: none;
+  cursor: pointer;
+}
+
+.quote {
+  text-align: center;
+  margin: 40px 0;
+  font-style: italic;
+  color: #475569;
+}
+.section {
+  padding: 30px;
+  text-align: center;
+}
+
+.chart-box {
+  background: #fff;
+  padding: 20px;
+  width: 60%;
+  margin: 20px auto;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+canvas {
+  height: 260px !important;
+}
+
+.insight-box {
+  background: #eef6ff;
+  border-left: 4px solid #2563eb;
+  padding: 10px;
+  width: 50%;
+  margin: 0 auto 20px;
+  font-size: 14px;
+  border-radius: 8px;
+}
+
+.quote {
+  text-align: center;
+  margin: 30px 0;
+  font-style: italic;
+}
